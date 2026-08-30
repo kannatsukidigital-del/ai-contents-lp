@@ -119,6 +119,41 @@
       font-size: 42px;
       font-weight: 900;
     }
+    .photo-demo {
+      margin-bottom: 28px;
+      padding: 24px;
+      border: 1px solid #c9dce5;
+      border-radius: 18px;
+      background: #f2f8fa;
+    }
+    .photo-demo h2 { margin-bottom: 6px; text-align: center; }
+    .photo-demo .intro { margin: 0 0 18px; color: var(--muted); text-align: center; font-size: 14px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .photo-grid figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 7px 18px rgba(23, 50, 77, .09);
+    }
+    .photo-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .photo-grid figcaption {
+      padding: 10px 12px;
+      color: var(--navy);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .image-note { margin: 12px 0 0; color: var(--muted); text-align: right; font-size: 11px; }
     .cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -186,7 +221,7 @@
     @media (max-width: 580px) {
       .sheet { width: 100%; margin: 0; border-radius: 0; }
       header, main { padding: 32px 22px; }
-      .cards, .benefits { grid-template-columns: 1fr; }
+      .cards, .benefits, .photo-grid { grid-template-columns: 1fr; }
       footer { padding: 16px 22px; flex-direction: column; }
     }
     @media print {
@@ -215,6 +250,26 @@
     </header>
 
     <main>
+      <section class="photo-demo" aria-label="架空のキッチンリフォーム施工イメージ">
+        <h2>同じキッチンの施工イメージ</h2>
+        <p class="intro">お預かりした写真を軸に、施工の変化が伝わるコンテンツを制作します。</p>
+        <div class="photo-grid">
+          <figure>
+            <img src="images/kitchen-before.webp" alt="AIで生成したリフォーム前の壁付けキッチンイメージ">
+            <figcaption>ビフォー｜築25年の壁付けキッチン</figcaption>
+          </figure>
+          <figure>
+            <img src="images/kitchen-during.webp" alt="AIで生成したキッチン施工中のイメージ">
+            <figcaption>施工中｜設備を入れ替えている様子</figcaption>
+          </figure>
+          <figure>
+            <img src="images/kitchen-after.webp" alt="AIで生成したリフォーム後の対面キッチンイメージ">
+            <figcaption>アフター｜明るい対面キッチンへ</figcaption>
+          </figure>
+        </div>
+        <p class="image-note">※写真はAIで生成した架空の施工イメージです。</p>
+      </section>
+
       <section class="flow" aria-label="素材提供から4媒体への展開フロー">
         <div class="panel source">
           <div class="icon" aria-hidden="true">📷</div>
