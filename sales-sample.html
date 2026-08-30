@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1件の施工事例から、4つの情報発信コンテンツへ</title>
+  <style>
+    :root {
+      --navy: #17324d;
+      --blue: #2d6a8a;
+      --teal: #2a8f83;
+      --cream: #f7f3ea;
+      --gold: #e9a23b;
+      --ink: #24313b;
+      --muted: #64727d;
+      --line: #dbe4e8;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eaf0f2;
+      color: var(--ink);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.65;
+    }
+    .sheet {
+      width: min(1180px, calc(100% - 32px));
+      margin: 28px auto;
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(23, 50, 77, .14);
+    }
+    header {
+      position: relative;
+      padding: 52px 64px 44px;
+      color: var(--white);
+      background: linear-gradient(125deg, var(--navy), var(--blue) 62%, var(--teal));
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border: 42px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(30px, 4vw, 50px);
+      line-height: 1.28;
+      letter-spacing: .02em;
+    }
+    .lead {
+      margin: 16px 0 0;
+      max-width: 790px;
+      color: rgba(255,255,255,.88);
+      font-size: 17px;
+    }
+    main { padding: 44px 54px 48px; }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 68px .88fr 68px 1.65fr;
+      align-items: stretch;
+      gap: 14px;
+    }
+    .panel {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfcfc;
+    }
+    .panel.source { background: var(--cream); border-color: #eadfca; }
+    .panel.process {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(160deg, var(--blue), var(--teal));
+      border: 0;
+    }
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 13px;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 7px 18px rgba(23, 50, 77, .10);
+      font-size: 24px;
+    }
+    .process .icon { margin-inline: auto; }
+    h2 { margin: 0 0 14px; color: var(--navy); font-size: 20px; line-height: 1.4; }
+    .process h2 { color: var(--white); }
+    ul { margin: 0; padding-left: 1.3em; }
+    li + li { margin-top: 7px; }
+    .process p { margin: 0; font-size: 14px; color: rgba(255,255,255,.88); }
+    .process strong { display: block; margin: 8px 0; font-size: 18px; }
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 42px;
+      font-weight: 900;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      min-height: 138px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+      box-shadow: 0 7px 18px rgba(23, 50, 77, .06);
+    }
+    .card .num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-right: 6px;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .card h3 { margin: 0 0 9px; color: var(--navy); font-size: 16px; line-height: 1.4; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .benefit {
+      padding: 16px 18px;
+      border-left: 4px solid var(--gold);
+      background: #f7fafb;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    .cta {
+      margin-top: 28px;
+      padding: 28px 34px;
+      border-radius: 18px;
+      color: var(--white);
+      background: var(--navy);
+      text-align: center;
+    }
+    .cta strong { display: block; font-size: 23px; line-height: 1.55; }
+    .cta span { display: block; margin-top: 7px; color: #cfe5ef; font-size: 14px; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 54px 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    @media (max-width: 920px) {
+      .flow { grid-template-columns: 1fr; }
+      .arrow { height: 42px; transform: rotate(90deg); }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .sheet { width: 100%; margin: 0; border-radius: 0; }
+      header, main { padding: 32px 22px; }
+      .cards, .benefits { grid-template-columns: 1fr; }
+      footer { padding: 16px 22px; flex-direction: column; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 9mm; }
+      body { background: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { width: 100%; margin: 0; border-radius: 0; box-shadow: none; }
+      header { padding: 28px 38px 24px; }
+      h1 { font-size: 32px; }
+      .lead { font-size: 14px; }
+      main { padding: 25px 34px 24px; }
+      .panel { padding: 18px; }
+      .card { min-height: 112px; padding: 14px; }
+      .benefits { margin-top: 18px; }
+      .cta { margin-top: 18px; padding: 18px 24px; }
+      .cta strong { font-size: 19px; }
+      footer { padding: 12px 34px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header>
+      <span class="eyebrow">法人向けAIコンテンツ制作サブスク｜営業サンプル</span>
+      <h1>1件の施工事例から、<br>4つの情報発信コンテンツへ</h1>
+      <p class="lead">現場に眠っている写真と情報を、ホームページ・Google・SNS・LINEで使える原稿に展開します。</p>
+    </header>
+
+    <main>
+      <section class="flow" aria-label="素材提供から4媒体への展開フロー">
+        <div class="panel source">
+          <div class="icon" aria-hidden="true">📷</div>
+          <h2>ご提供いただく素材</h2>
+          <ul>
+            <li>施工写真</li>
+            <li>施工場所</li>
+            <li>工事内容</li>
+            <li>お客様の悩み</li>
+            <li>担当者コメント</li>
+          </ul>
+        </div>
+
+        <div class="arrow" aria-hidden="true">➜</div>
+
+        <div class="panel process">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h2>制作・確認</h2>
+          <strong>AI制作<br>＋<br>人間による確認</strong>
+          <p>媒体ごとの長さと読み手に合わせて整え、表現・誤字・事実関係を確認します。</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">➜</div>
+
+        <div class="cards">
+          <div class="card">
+            <h3><span class="num">1</span>HP施工事例記事</h3>
+            <p>検索と信頼獲得につながる、詳しい施工ストーリー。</p>
+          </div>
+          <div class="card">
+            <h3><span class="num">2</span>Googleビジネス</h3>
+            <p>地域のお客様に届く、簡潔な施工実績のお知らせ。</p>
+          </div>
+          <div class="card">
+            <h3><span class="num">3</span>Facebook投稿</h3>
+            <p>写真と一緒に親しみや地域密着感を伝える投稿。</p>
+          </div>
+          <div class="card">
+            <h3><span class="num">4</span>LINE・お知らせ</h3>
+            <p>既存顧客へ自然に案内できる、短く読みやすい文章。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="導入メリット">
+        <div class="benefit"><strong>発信の手間を軽減</strong><br>同じ説明を媒体ごとに書き直す負担を減らします。</div>
+        <div class="benefit"><strong>内容に一貫性</strong><br>施工情報を軸に、媒体ごとの役割に合わせて展開します。</div>
+        <div class="benefit"><strong>継続しやすい</strong><br>毎月届く素材を、定期的な情報発信へ変えます。</div>
+      </section>
+
+      <section class="cta">
+        <strong>御社は写真と簡単な情報を送るだけ。<br>毎月の情報発信コンテンツを制作します。</strong>
+        <span>施工事例を「記録」で終わらせず、次のお客様に届く営業資産へ。</span>
+      </section>
+    </main>
+
+    <footer>
+      <span>制作例：瀬戸内リフォーム株式会社</span>
+      <span>※本資料の会社名・施工事例・数値は営業提案用の架空サンプルです。</span>
+    </footer>
+  </article>
+</body>
+</html>
