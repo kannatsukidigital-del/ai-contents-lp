@@ -58,6 +58,22 @@
       font-weight: 700;
       letter-spacing: .08em;
     }
+    .header-back {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: fit-content;
+      margin-bottom: 20px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255,255,255,.1);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .header-back:hover { background: rgba(255,255,255,.2); }
     h1 {
       margin: 0;
       max-width: 860px;
@@ -254,13 +270,14 @@
       .cta { margin-top: 18px; padding: 18px 24px; }
       .cta strong { font-size: 19px; }
       footer { padding: 12px 34px; }
-      .back-button { display: none; }
+      .back-button, .header-back { display: none; }
     }
   </style>
 </head>
 <body>
   <article class="sheet">
     <header>
+      <a href="index.html" class="header-back" aria-label="サービス紹介ページへ戻る">← サービス紹介へ戻る</a>
       <span class="eyebrow">法人向けAIコンテンツ制作サブスク｜営業サンプル</span>
       <h1>1件の施工事例から、<br>4つの情報発信コンテンツへ</h1>
       <p class="lead">現場に眠っている写真と情報を、ホームページ・Google・SNS・LINEで使える原稿に展開します。</p>
